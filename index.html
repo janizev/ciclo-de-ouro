@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ciclo de Ouro | Primeira Mentoria Gratuita • Ganhos em Dólar com IA</title>
+  <meta name="description" content="Descubra gratuitamente como funciona nossa IA que opera no mercado e fecha todos os dias no positivo. Agende sua 1ª mentoria individual sem custo: não vamos te vender nada." />
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23D4AF37'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>" type="image/svg+xml" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#060709',
+              card: '#0B0D13',
+              surface: '#11141E',
+              border: '#1E2330',
+              gold: '#D4AF37',
+              goldLight: '#F7E7A9',
+              goldBright: '#FFDF73',
+              goldDark: '#997B1E',
+              emerald: '#10B981',
+              cyan: '#06B6D4'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Outfit"', 'sans-serif'],
+            luxury: ['"Cinzel"', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-brand-dark text-slate-200 font-sans antialiased overflow-x-hidden selection:bg-brand-gold selection:text-black">
+
+  <!-- Background Interactive Particles Canvas -->
+  <canvas id="particles-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- Clean Glowing Ambient Lights -->
+  <div class="fixed top-[-15%] left-[-10%] w-[45vw] h-[45vw] bg-brand-gold/5 rounded-full blur-[140px] pointer-events-none z-0"></div>
+  <div class="fixed bottom-[-15%] right-[-10%] w-[45vw] h-[45vw] bg-emerald-500/5 rounded-full blur-[140px] pointer-events-none z-0"></div>
+
+  <!-- Header / Navigation Bar -->
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-white/5 backdrop-blur-md bg-brand-dark/85" id="main-header">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-goldLight via-brand-gold to-brand-goldDark p-0.5 shadow-lg shadow-brand-gold/20 flex items-center justify-center transition-transform group-hover:scale-105">
+          <div class="w-full h-full bg-brand-dark rounded-[10px] flex items-center justify-center">
+            <i data-lucide="crown" class="w-5 h-5 text-brand-gold"></i>
+          </div>
+        </div>
+        <div>
+          <span class="font-luxury font-bold text-lg tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-goldLight to-brand-gold">CICLO DE OURO</span>
+          <span class="block text-[10px] text-brand-gold/80 font-display uppercase tracking-[0.2em] -mt-1 font-semibold">Ganhos em Dólar &amp; IA</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#ia-sistema" class="hover:text-brand-gold transition-colors">Nossa IA</a>
+        <a href="#como-funciona" class="hover:text-brand-gold transition-colors">Como Funciona</a>
+        <a href="#mentoria" class="hover:text-brand-gold transition-colors">A Mentoria</a>
+        <a href="#equipe" class="hover:text-brand-gold transition-colors">Liderança em Dólar</a>
+        <a href="#agendamento" class="hover:text-brand-gold transition-colors font-bold text-brand-goldLight">1ª Mentoria Gratuita</a>
+        <a href="#faq" class="hover:text-brand-gold transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a href="https://wa.me/5564993188157?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Ciclo%20de%20Ouro%20e%20gostaria%20de%20tirar%20d%C3%BAvidas%20sobre%20a%201%C2%AA%20mentoria%20gratuita." target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full text-xs font-semibold text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/10 transition-all flex items-center gap-2">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+          <span>WhatsApp Direto</span>
+        </a>
+        <a href="#agendamento" class="px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-black bg-gradient-to-r from-brand-goldLight via-brand-gold to-brand-goldDark shadow-md shadow-brand-gold/20 hover:scale-105 transition-all flex items-center gap-2">
+          <span>Agendar Mentoria Grátis</span>
+          <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-300 hover:text-white" aria-label="Abrir Menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-brand-card/98 border-b border-brand-border px-6 py-6 space-y-4 backdrop-blur-xl">
+      <a href="#ia-sistema" class="block text-slate-300 hover:text-brand-gold py-1">Nossa IA de Operações</a>
+      <a href="#como-funciona" class="block text-slate-300 hover:text-brand-gold py-1">Como Funciona</a>
+      <a href="#mentoria" class="block text-slate-300 hover:text-brand-gold py-1">A Mentoria &amp; Metas</a>
+      <a href="#equipe" class="block text-slate-300 hover:text-brand-gold py-1">Liderança em Dólar</a>
+      <a href="#agendamento" class="block text-brand-gold font-bold py-1">Agendar 1ª Mentoria Gratuita</a>
+      <a href="#faq" class="block text-slate-300 hover:text-brand-gold py-1">Dúvidas Frequentes</a>
+      <div class="pt-4 flex flex-col gap-3">
+        <a href="https://wa.me/5564993188157?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20a%20equipe%20do%20Ciclo%20de%20Ouro." target="_blank" class="w-full text-center py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider text-emerald-400 border border-emerald-500/40">Falar no WhatsApp</a>
+        <a href="#agendamento" class="w-full text-center py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-black bg-gradient-to-r from-brand-goldLight to-brand-gold">Agendar Mentoria Gratuita</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 pt-20">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="hero" class="relative min-h-[90vh] flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto w-full">
+        
+        <div class="text-center space-y-8 max-w-4xl mx-auto">
+          
+          <!-- Trust & Transparency Badge -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-surface/90 border border-emerald-500/40 backdrop-blur-md shadow-lg shadow-emerald-500/10">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+            <span class="text-xs font-bold text-emerald-300 tracking-wider uppercase">1ª MENTORIA 100% GRATUITA • NÃO VAMOS TE VENDER NADA</span>
+          </div>
+
+          <!-- Main Title -->
+          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-white leading-[1.12]">
+            Te Ajudamos a Ganhar em Dólar com Nossa IA que <br />
+            <span class="font-luxury font-bold text-transparent bg-clip-text bg-gradient-to-r from-brand-goldLight via-brand-gold to-amber-400 drop-shadow-sm">
+              FECHA TODOS OS DIAS NO POSITIVO
+            </span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto font-light leading-relaxed">
+            Entenda como funciona gratuitamente na prática. Revelamos nossa plataforma parceira e o passo a passo de ativação da tecnologia durante a sua <strong class="text-brand-goldLight font-medium">primeira mentoria individual</strong> — com total profissionalismo e transparência.
+          </p>
+
+          <!-- Action CTA Group -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+            <a href="#agendamento" class="w-full sm:w-auto px-9 py-4 rounded-2xl text-sm font-extrabold uppercase tracking-wider text-black bg-gradient-to-r from-brand-goldLight via-brand-gold to-amber-500 shadow-xl shadow-brand-gold/30 hover:shadow-brand-gold/50 hover:scale-105 transition-all flex items-center justify-center gap-3 group">
+              <i data-lucide="calendar-check" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+              <span>Agendar Minha 1ª Mentoria Gratuita</span>
+            </a>
+
+            <a href="https://wa.me/5564993188157?text=Ol%C3%A1%2C%20quero%20falar%20diretamente%20com%20a%20equipe%20do%20Ciclo%20de%20Ouro%20sobre%20a%20mentoria%20gratuita%20e%20a%20IA." target="_blank" class="w-full sm:w-auto px-8 py-4 rounded-2xl text-sm font-bold tracking-wider text-white bg-brand-surface/90 border border-emerald-500/40 hover:border-emerald-400 hover:bg-emerald-500/10 transition-all flex items-center justify-center gap-3 backdrop-blur-md group">
+              <i data-lucide="message-circle" class="w-5 h-5 text-emerald-400 group-hover:scale-110 transition-transform"></i>
+              <span>Falar Diretamente com a Equipe</span>
+            </a>
+          </div>
+
+          <!-- Social Proof Quick Counters -->
+          <div class="pt-10 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto border-t border-white/5">
+            <div class="p-4 rounded-2xl bg-brand-card/70 border border-white/5 backdrop-blur-sm">
+              <div class="text-2xl sm:text-3xl font-bold text-emerald-400 font-display">100%</div>
+              <div class="text-xs text-slate-400 font-medium mt-1">Dias Positivos na IA</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-brand-card/70 border border-white/5 backdrop-blur-sm">
+              <div class="text-2xl sm:text-3xl font-bold text-brand-gold font-display">Dólar ($)</div>
+              <div class="text-xs text-slate-400 font-medium mt-1">Ganhos em Moeda Forte</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-brand-card/70 border border-white/5 backdrop-blur-sm">
+              <div class="text-2xl sm:text-3xl font-bold text-white font-display">Sem Custo</div>
+              <div class="text-xs text-slate-400 font-medium mt-1">1ª Sessão Gratuita</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-brand-card/70 border border-white/5 backdrop-blur-sm">
+              <div class="text-2xl sm:text-3xl font-bold text-cyan-400 font-display">Zero Venda</div>
+              <div class="text-xs text-slate-400 font-medium mt-1">Foco na Oportunidade Real</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==================== APRESENTAÇÃO DA IA DO CICLO DE OURO ==================== -->
+    <section id="ia-sistema" class="py-24 px-4 sm:px-6 lg:px-8 relative border-t border-brand-border/40 bg-brand-card/30">
+      <div class="max-w-5xl mx-auto">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          
+          <div class="space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-gold/10 text-brand-gold text-xs font-semibold">
+              <i data-lucide="cpu" class="w-4 h-4"></i>
+              <span>Tecnologia Profissional</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-white leading-tight">
+              Uma Estrutura Sólida para Você <br />
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-goldLight via-brand-gold to-amber-400 font-luxury">
+                Rentabilizar em Dólar
+              </span>
+            </h2>
+            <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+              Desenvolvemos uma inteligência artificial que executa operações no mercado financeiro global com gestão de risco blindada. O objetivo é a consistência diária e a preservação total do seu capital em moeda forte.
+            </p>
+
+            <div class="space-y-4 pt-2">
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-brand-surface/60 border border-brand-border">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="text-sm font-bold text-white">Consistência Diária Comprovada</h4>
+                  <p class="text-xs text-slate-400 mt-1">Operações calculadas com saída automática no lucro para fechar todos os dias no azul.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-brand-surface/60 border border-brand-border">
+                <div class="w-10 h-10 rounded-xl bg-brand-gold/10 text-brand-gold flex items-center justify-center shrink-0">
+                  <i data-lucide="dollar-sign" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="text-sm font-bold text-white">Ganhos em Dólar Americano (USD)</h4>
+                  <p class="text-xs text-slate-400 mt-1">Seus resultados são gerados em dólar, permitindo saque instantâneo via Pix ou criptoativo.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-brand-surface/60 border border-brand-border">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="lock" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="text-sm font-bold text-white">Demonstração ao Vivo na Mentoria</h4>
+                  <p class="text-xs text-slate-400 mt-1">Na 1ª mentoria gratuita, mostramos a tela em tempo real e como ativar sua conta sem segredos.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <a href="#agendamento" class="px-8 py-3.5 rounded-xl text-sm font-bold uppercase tracking-wider text-black bg-gradient-to-r from-brand-goldLight via-brand-gold to-amber-500 shadow-xl shadow-brand-gold/20 hover:scale-105 transition-all inline-flex items-center gap-2">
+                <span>Conhecer na Mentoria Gratuita</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Clean AI Live Dashboard Card -->
+          <div class="p-8 rounded-3xl bg-brand-surface/90 border border-brand-gold/30 shadow-2xl relative overflow-hidden backdrop-blur-xl">
+            <div class="space-y-6">
+              
+              <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></div>
+                  <div>
+                    <h3 class="text-base font-bold text-white">IA Ciclo de Ouro • Global Core</h3>
+                    <span class="text-xs text-slate-400">Status: Operações Ativas em Dólar</span>
+                  </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold font-mono">100% DIÁRIO VERDE</span>
+              </div>
+
+              <!-- Metrics -->
+              <div class="grid grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-brand-dark/90 border border-brand-border">
+                  <span class="text-xs text-slate-400">Rendimento do Dia:</span>
+                  <div class="text-2xl font-bold text-emerald-400 mt-1 font-display">+ 3.92%</div>
+                  <span class="text-[10px] text-slate-400">Lucro em USD ($)</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-brand-dark/90 border border-brand-border">
+                  <span class="text-xs text-slate-400">Assertividade:</span>
+                  <div class="text-2xl font-bold text-brand-gold mt-1 font-display">100%</div>
+                  <span class="text-[10px] text-brand-goldLight">Fechamento Positivo</span>
+                </div>
+              </div>
+
+              <!-- Real-time executions -->
+              <div class="space-y-2 text-xs">
+                <span class="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">Execuções Automatizadas Recentes:</span>
+                <div class="p-3 rounded-xl bg-brand-card/90 border border-brand-border flex justify-between items-center">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+                    <span class="text-white font-mono font-semibold">Par Principal • Long</span>
+                  </div>
+                  <span class="text-emerald-400 font-mono font-bold">+$ 142.50 USD</span>
+                </div>
+                <div class="p-3 rounded-xl bg-brand-card/90 border border-brand-border flex justify-between items-center">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+                    <span class="text-white font-mono font-semibold">Par Secundário • Scalp</span>
+                  </div>
+                  <span class="text-emerald-400 font-mono font-bold">+$ 86.20 USD</span>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300 text-center flex items-center justify-center gap-2">
+                <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+                <span>Apresentação 100% prática e gratuita na sua 1ª mentoria individual.</span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==================== COMO FUNCIONA (4 PASSOS CLEAN) ==================== -->
+    <section id="como-funciona" class="py-24 px-4 sm:px-6 lg:px-8 relative">
+      <div class="max-w-5xl mx-auto">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <span class="text-xs font-semibold text-brand-gold tracking-widest uppercase">Transparência Total</span>
+          <h2 class="text-3xl sm:text-4xl font-display font-bold text-white">
+            Como Funciona o <span class="text-brand-gold font-luxury">Ciclo de Ouro</span>
+          </h2>
+          <p class="text-slate-400 leading-relaxed">
+            Sem pegadinhas e sem venda de cursos. Criamos uma rota profissional para você dolarizar seus rendimentos.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Passo 1 -->
+          <div class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-brand-gold/40 transition-all flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold text-sm">
+                01
+              </div>
+              <h3 class="text-base font-bold text-white font-display">1ª Mentoria Gratuita</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Agende seu horário no formulário abaixo para uma sessão online individual de alinhamento de metas.
+              </p>
+            </div>
+            <div class="text-[11px] text-emerald-400 font-semibold flex items-center gap-1">
+              <span>Sem Custo • 100% Grátis</span>
+              <i data-lucide="check" class="w-3.5 h-3.5"></i>
+            </div>
+          </div>
+
+          <!-- Passo 2 -->
+          <div class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-brand-gold/40 transition-all flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-brand-gold/10 text-brand-gold flex items-center justify-center font-bold text-sm">
+                02
+              </div>
+              <h3 class="text-base font-bold text-white font-display">Conheça a Plataforma</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Apresentamos na reunião a corretora internacional parceira com saque rápido e segurança avançada.
+              </p>
+            </div>
+            <div class="text-[11px] text-brand-gold font-semibold flex items-center gap-1">
+              <span>Revelada na Sessão</span>
+              <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            </div>
+          </div>
+
+          <!-- Passo 3 -->
+          <div class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-brand-gold/40 transition-all flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-brand-gold/10 text-brand-gold flex items-center justify-center font-bold text-sm">
+                03
+              </div>
+              <h3 class="text-base font-bold text-white font-display">Ativação da IA</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Ensinamos a conexão da inteligência artificial para realizar operações automáticas em dólar com proteção.
+              </p>
+            </div>
+            <div class="text-[11px] text-brand-goldLight font-semibold flex items-center gap-1">
+              <span>Operação Inteligente</span>
+              <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+            </div>
+          </div>
+
+          <!-- Passo 4 -->
+          <div class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-brand-gold/40 transition-all flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-brand-gold/10 text-brand-gold flex items-center justify-center font-bold text-sm">
+                04
+              </div>
+              <h3 class="text-base font-bold text-white font-display">Metas &amp; Liderança</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Acompanhamento semanal com nossos líderes para bater metas e construir renda recorrente em equipe.
+              </p>
+            </div>
+            <div class="text-[11px] text-brand-gold font-semibold flex items-center gap-1">
+              <span>Ganhos em Dólar</span>
+              <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==================== MENTORIA & METAS ==================== -->
+    <section id="mentoria" class="py-24 px-4 sm:px-6 lg:px-8 relative bg-brand-card/20 border-t border-brand-border/40">
+      <div class="max-w-5xl mx-auto">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <span class="text-xs font-semibold text-brand-gold tracking-widest uppercase">Compromisso com Seus Resultados</span>
+          <h2 class="text-3xl sm:text-4xl font-display font-bold text-white">
+            Nossa Mentoria te Leva ao <span class="text-brand-gold font-luxury">Topo com Facilidade</span>
+          </h2>
+          <p class="text-slate-400 leading-relaxed">
+            Acreditamos em relacionamentos de longo prazo e crescimento em equipe. Não cobramos por cursos ou fórmulas mágicas: te mostramos o método real e te acompanhamos.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Pillar 1 -->
+          <div class="p-8 rounded-3xl bg-brand-card border border-brand-border hover:border-brand-gold/40 transition-all flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-2xl bg-brand-gold/10 text-brand-gold flex items-center justify-center font-bold">
+                <i data-lucide="target" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white font-display">Metas Estruturadas</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Calculamos seu planejamento financeiro para você entender quanto precisa rentabilizar por dia em dólar para atingir seus objetivos de vida.
+              </p>
+            </div>
+            <div class="text-xs text-brand-gold font-semibold flex items-center gap-1">
+              <span>Planejamento Claro</span>
+              <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+          </div>
+
+          <!-- Pillar 2 (Featured) -->
+          <div class="relative p-8 rounded-3xl bg-gradient-to-b from-brand-surface to-brand-card border-2 border-brand-gold shadow-xl shadow-brand-gold/15 flex flex-col justify-between space-y-6 transform md:-translate-y-2">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-2xl bg-brand-gold/20 text-brand-gold flex items-center justify-center font-bold">
+                <i data-lucide="user-check" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white font-display">Acompanhamento Semanal</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Canal exclusivo e direto no WhatsApp com nossos mentores para tirar dúvidas, revisar operações da IA e otimizar resultados.
+              </p>
+            </div>
+            <div class="text-xs text-brand-goldLight font-bold flex items-center gap-1">
+              <span>Suporte 1 a 1 Direto</span>
+              <i data-lucide="check-check" class="w-4 h-4 text-emerald-400"></i>
+            </div>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="p-8 rounded-3xl bg-brand-card border border-brand-border hover:border-brand-gold/40 transition-all flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-2xl bg-brand-gold/10 text-brand-gold flex items-center justify-center font-bold">
+                <i data-lucide="network" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white font-display">Expansão de Liderança</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Aprenda a liderar sua própria equipe e receber comissões diárias em dólar enquanto seus parceiros também lucram com a tecnologia.
+              </p>
+            </div>
+            <div class="text-xs text-brand-gold font-semibold flex items-center gap-1">
+              <span>Renda Recorrente em Dólar</span>
+              <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==================== LIDERANÇA & GANHOS EM DÓLAR ==================== -->
+    <section id="equipe" class="py-24 px-4 sm:px-6 lg:px-8 relative">
+      <div class="max-w-5xl mx-auto">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          
+          <div class="space-y-6">
+            <span class="text-xs font-semibold text-brand-gold tracking-widest uppercase">Multiplicador Profissional</span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-white leading-tight">
+              Construa sua Equipe e Receba <br />
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-goldLight via-brand-gold to-amber-400 font-luxury">
+                Comissões em Dólar
+              </span>
+            </h2>
+            <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+              Ao convidar novos membros para o <strong class="text-white">Ciclo de Ouro</strong>, você recebe bonificações diárias em dólar sobre o volume de operações da sua equipe, enquanto todos utilizam nossa mentoria e IA.
+            </p>
+
+            <div class="space-y-3 pt-2">
+              <div class="flex items-center gap-3 text-sm text-slate-300">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                <span>Comissões pagas e liquidadas em dólar (USD).</span>
+              </div>
+              <div class="flex items-center gap-3 text-sm text-slate-300">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                <span>Materiais de apoio e mentoria para seus convidados.</span>
+              </div>
+              <div class="flex items-center gap-3 text-sm text-slate-300">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                <span>Renda passiva consolidada com alta liquidez.</span>
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <a href="#agendamento" class="px-8 py-4 rounded-xl text-sm font-bold uppercase tracking-wider text-black bg-gradient-to-r from-brand-goldLight via-brand-gold to-amber-500 shadow-xl shadow-brand-gold/25 hover:scale-105 transition-all inline-flex items-center gap-3">
+                <i data-lucide="user-plus" class="w-5 h-5"></i>
+                <span>Quero Ser um Líder no Ciclo</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Team Multiplier Showcase Card -->
+          <div class="p-8 rounded-3xl bg-brand-surface/90 border border-brand-gold/30 shadow-2xl relative overflow-hidden backdrop-blur-xl">
+            <div class="space-y-6">
+              <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <div>
+                  <h3 class="text-base font-bold text-white">Painel do Líder Ciclo de Ouro</h3>
+                  <span class="text-xs text-brand-gold">Nível Diamante</span>
+                </div>
+                <div class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-semibold flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span>Rede em Dólar Ativa</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-brand-dark/90 border border-brand-border">
+                  <span class="text-xs text-slate-400">Membros Conectados</span>
+                  <div class="text-2xl font-bold text-white mt-1 font-display">42 líderes</div>
+                  <span class="text-[10px] text-emerald-400">Lucrando com a IA</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-brand-dark/90 border border-brand-border">
+                  <span class="text-xs text-slate-400">Comissões em Dólar</span>
+                  <div class="text-2xl font-bold text-brand-gold mt-1 font-display">$ 2.850 USD</div>
+                  <span class="text-[10px] text-brand-goldLight">~ R$ 16.500 no mês</span>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-brand-card/90 border border-brand-border space-y-3">
+                <span class="text-xs font-semibold text-slate-300">Como funciona o fluxo de parceria:</span>
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                  <span>1. Você convida</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-brand-gold"></i>
+                  <span>2. Nossa IA opera</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-brand-gold"></i>
+                  <span>3. Você ganha em dólar</span>
+                </div>
+              </div>
+
+              <div class="text-center p-3 rounded-xl bg-brand-gold/10 border border-brand-gold/30 text-xs text-brand-goldLight">
+                ✨ Seu indicado aprende com a nossa mentoria e você recebe os bônus de equipe automaticamente!
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==================== FORMULÁRIO DE AGENDAMENTO DA 1ª MENTORIA GRATUITA ==================== -->
+    <section id="agendamento" class="py-24 px-4 sm:px-6 lg:px-8 relative bg-gradient-to-b from-brand-dark via-brand-surface/40 to-brand-dark border-t border-brand-border/40">
+      <div class="max-w-4xl mx-auto">
+        
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-4">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold tracking-wider uppercase">
+            <i data-lucide="gift" class="w-4 h-4"></i>
+            <span>Sessão 100% Gratuita • Não Vamos Te Vender Nada</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-display font-extrabold text-white">
+            Agende sua <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-goldLight via-brand-gold to-amber-400 font-luxury">1ª Mentoria Gratuita</span>
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Selecione o melhor dia e horário para a sua sessão individual com nossos mentores. Entenda todo o funcionamento da IA em tempo real e tire suas dúvidas.
+          </p>
+        </div>
+
+        <!-- Form Card -->
+        <div class="p-6 sm:p-10 rounded-3xl bg-brand-card/95 border-2 border-brand-gold/50 shadow-2xl backdrop-blur-xl relative overflow-hidden">
+          
+          <div class="flex items-center justify-between border-b border-white/10 pb-5 mb-8">
+            <div class="flex items-center gap-2 text-xs font-semibold text-brand-gold">
+              <i data-lucide="clock" class="w-4 h-4"></i>
+              <span>Duração: 15 a 20 minutos (Online e Individual via WhatsApp)</span>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold">100% Grátis</span>
+          </div>
+
+          <form id="form-agendamento" class="space-y-6">
+            
+            <!-- Step 1: Nome e Telefone -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="lead-nome" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
+                  Seu Nome Completo: <span class="text-red-400">*</span>
+                </label>
+                <div class="relative">
+                  <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                    <i data-lucide="user" class="w-4 h-4"></i>
+                  </div>
+                  <input type="text" id="lead-nome" required placeholder="Ex: Carlos Silva" class="w-full pl-10 pr-4 py-3.5 rounded-xl bg-brand-surface border border-brand-border text-white text-sm focus:border-brand-gold focus:outline-none transition-colors" />
+                </div>
+              </div>
+
+              <div>
+                <label for="lead-telefone" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
+                  Seu WhatsApp / Telefone com DDD: <span class="text-red-400">*</span>
+                </label>
+                <div class="relative">
+                  <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                  </div>
+                  <input type="tel" id="lead-telefone" required placeholder="Ex: (64) 99999-9999" class="w-full pl-10 pr-4 py-3.5 rounded-xl bg-brand-surface border border-brand-border text-white text-sm focus:border-brand-gold focus:outline-none transition-colors" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Calendário e Horário -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="lead-data" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
+                  Escolha a Data da Mentoria: <span class="text-red-400">*</span>
+                </label>
+                <div class="relative">
+                  <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                  </div>
+                  <input type="date" id="lead-data" required class="w-full pl-10 pr-4 py-3.5 rounded-xl bg-brand-surface border border-brand-border text-white text-sm focus:border-brand-gold focus:outline-none transition-colors [color-scheme:dark]" />
+                </div>
+              </div>
+
+              <div>
+                <label for="lead-horario" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
+                  Escolha o Horário Preferido: <span class="text-red-400">*</span>
+                </label>
+                <div class="relative">
+                  <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                    <i data-lucide="clock-3" class="w-4 h-4"></i>
+                  </div>
+                  <select id="lead-horario" required class="w-full pl-10 pr-4 py-3.5 rounded-xl bg-brand-surface border border-brand-border text-white text-sm focus:border-brand-gold focus:outline-none transition-colors [color-scheme:dark]">
+                    <option value="">Selecione um horário disponível</option>
+                    <option value="09:00">09:00 (Manhã)</option>
+                    <option value="10:30">10:30 (Manhã)</option>
+                    <option value="14:00">14:00 (Tarde)</option>
+                    <option value="15:30">15:30 (Tarde)</option>
+                    <option value="17:00">17:00 (Tarde)</option>
+                    <option value="19:00">19:00 (Noite)</option>
+                    <option value="20:30">20:30 (Noite)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Nível de Experiência -->
+            <div>
+              <label for="lead-experiencia" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
+                Seu Nível no Mercado Financeiro:
+              </label>
+              <select id="lead-experiencia" class="w-full px-4 py-3.5 rounded-xl bg-brand-surface border border-brand-border text-white text-sm focus:border-brand-gold focus:outline-none transition-colors [color-scheme:dark]">
+                <option value="Iniciante do zero (Quero entender tudo na mentoria)">Iniciante do zero (Quero entender tudo na mentoria)</option>
+                <option value="Intermediário (Já opero mercado financeiro)">Intermediário (Já opero mercado financeiro)</option>
+                <option value="Avançado / Quero Liderar Equipe e Ganhar em Dólar">Avançado / Quero Liderar Equipe e Ganhar em Dólar</option>
+              </select>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-4">
+              <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-goldLight via-brand-gold to-amber-500 text-black font-extrabold text-sm uppercase tracking-wider shadow-xl shadow-brand-gold/30 hover:scale-[1.02] active:scale-[0.99] transition-all flex items-center justify-center gap-3">
+                <i data-lucide="send" class="w-5 h-5"></i>
+                <span>Confirmar e Agendar Minha 1ª Mentoria Gratuita</span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-center gap-2 text-center text-xs text-slate-400 pt-2">
+              <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span>Sessão 100% gratuita via WhatsApp direto com nosso mentor: <strong>(64) 99318-8157</strong></span>
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==================== FAQ (PERGUNTAS FREQUENTES) ==================== -->
+    <section id="faq" class="py-24 px-4 sm:px-6 lg:px-8 relative">
+      <div class="max-w-4xl mx-auto">
+        
+        <div class="text-center mb-16 space-y-4">
+          <span class="text-xs font-semibold text-brand-gold tracking-widest uppercase">Tire suas Dúvidas</span>
+          <h2 class="text-3xl sm:text-4xl font-display font-bold text-white">
+            Perguntas Frequentes
+          </h2>
+          <p class="text-slate-400">
+            Confira as respostas para as principais dúvidas sobre o Ciclo de Ouro e a 1ª mentoria gratuita.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          
+          <!-- Accordion Item 1 -->
+          <div class="faq-item rounded-2xl bg-brand-card/80 border border-brand-border overflow-hidden transition-all">
+            <button class="faq-toggle w-full p-5 text-left flex justify-between items-center gap-4 text-white font-semibold text-sm sm:text-base">
+              <span>A 1ª mentoria é realmente gratuita? Vão tentar me vender algum curso?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand-gold transition-transform"></i>
+            </button>
+            <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-5">
+              <p class="text-xs sm:text-sm text-slate-300 pb-5 leading-relaxed">
+                Sim, é 100% gratuita e não vamos te vender nada! Nosso objetivo na mentoria é te apresentar na prática como funciona a nossa IA, mostrar a plataforma parceira e alinhar seu plano de metas para rentabilizar em dólar.
+              </p>
+            </div>
+          </div>
+
+          <!-- Accordion Item 2 -->
+          <div class="faq-item rounded-2xl bg-brand-card/80 border border-brand-border overflow-hidden transition-all">
+            <button class="faq-toggle w-full p-5 text-left flex justify-between items-center gap-4 text-white font-semibold text-sm sm:text-base">
+              <span>Como a IA do Ciclo de Ouro fecha todos os dias no positivo?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand-gold transition-transform"></i>
+            </button>
+            <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-5">
+              <p class="text-xs sm:text-sm text-slate-300 pb-5 leading-relaxed">
+                Nossa IA opera com algoritmos de alta precisão e proteção automática de capital em dólar, fechando posições no verde e evitando exposição a momentos de volatilidade perigosa do mercado.
+              </p>
+            </div>
+          </div>
+
+          <!-- Accordion Item 3 -->
+          <div class="faq-item rounded-2xl bg-brand-card/80 border border-brand-border overflow-hidden transition-all">
+            <button class="faq-toggle w-full p-5 text-left flex justify-between items-center gap-4 text-white font-semibold text-sm sm:text-base">
+              <span>Preciso ter experiência prévia para entender e conseguir lucrar?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand-gold transition-transform"></i>
+            </button>
+            <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-5">
+              <p class="text-xs sm:text-sm text-slate-300 pb-5 leading-relaxed">
+                Não! Na mentoria individual gratuita explicamos tudo com linguagem simples e acessível, desde o básico até o acompanhamento da IA no dia a dia.
+              </p>
+            </div>
+          </div>
+
+          <!-- Accordion Item 4 -->
+          <div class="faq-item rounded-2xl bg-brand-card/80 border border-brand-border overflow-hidden transition-all">
+            <button class="faq-toggle w-full p-5 text-left flex justify-between items-center gap-4 text-white font-semibold text-sm sm:text-base">
+              <span>Como posso sacar meus rendimentos em dólar?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand-gold transition-transform"></i>
+            </button>
+            <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-5">
+              <p class="text-xs sm:text-sm text-slate-300 pb-5 leading-relaxed">
+                Seus rendimentos ficam na sua conta pessoal. Você pode solicitar retiradas via Pix instantâneo direto para sua conta bancária no Brasil ou em carteira cripto (USDT) a qualquer hora.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==================== CTA FINAL ==================== -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 relative">
+      <div class="max-w-5xl mx-auto relative rounded-3xl overflow-hidden p-8 sm:p-14 bg-gradient-to-br from-brand-surface via-brand-card to-brand-dark border-2 border-brand-gold/40 shadow-2xl text-center space-y-6">
+        
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-gold/10 via-emerald-500/10 to-transparent pointer-events-none"></div>
+
+        <div class="relative z-10 space-y-4 max-w-3xl mx-auto">
+          <span class="inline-block px-4 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold text-xs tracking-wider uppercase">
+            Sem Custo • 100% Gratuito
+          </span>
+          <h2 class="text-3xl sm:text-5xl font-display font-extrabold text-white leading-tight">
+            Descubra Como Ganhar em Dólar no <br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-goldLight via-brand-gold to-amber-400 font-luxury">
+              Ciclo de Ouro
+            </span>
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Agende sua primeira mentoria gratuita e entenda como nossa IA opera na prática. Não vamos te vender nada: apenas te apresentar uma oportunidade profissional real.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-6">
+            <a href="#agendamento" class="w-full sm:w-auto px-9 py-4 rounded-xl text-sm font-extrabold uppercase tracking-wider text-black bg-gradient-to-r from-brand-goldLight via-brand-gold to-amber-500 shadow-xl shadow-brand-gold/30 hover:scale-105 transition-all flex items-center justify-center gap-3">
+              <i data-lucide="calendar" class="w-5 h-5"></i>
+              <span>Agendar Minha 1ª Mentoria Gratuita</span>
+            </a>
+
+            <a href="https://wa.me/5564993188157?text=Ol%C3%A1%2C%20quero%20agendar%20minha%201%C2%AA%20mentoria%20gratuita%20no%20Ciclo%20de%20Ouro." target="_blank" class="w-full sm:w-auto px-8 py-4 rounded-xl text-sm font-bold tracking-wider text-emerald-400 border border-emerald-500/40 hover:bg-emerald-500/10 transition-all flex items-center justify-center gap-2">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>Falar Diretamente com a Equipe</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-white/5 bg-brand-dark py-12 px-4 sm:px-6 lg:px-8 text-xs text-slate-500">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-brand-gold/20 flex items-center justify-center text-brand-gold">
+          <i data-lucide="crown" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <span class="font-luxury font-bold text-white text-sm">CICLO DE OURO</span>
+          <p class="text-[10px] text-slate-400">Mentoria Estratégica &amp; Ganhos em Dólar</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-6 text-slate-400">
+        <a href="#ia-sistema" class="hover:text-brand-gold transition-colors">Nossa IA</a>
+        <a href="#como-funciona" class="hover:text-brand-gold transition-colors">Como Funciona</a>
+        <a href="#mentoria" class="hover:text-brand-gold transition-colors">Mentoria</a>
+        <a href="#equipe" class="hover:text-brand-gold transition-colors">Liderança</a>
+        <a href="#agendamento" class="hover:text-brand-gold transition-colors">1ª Mentoria Grátis</a>
+        <a href="https://wa.me/5564993188157" target="_blank" class="text-emerald-400 hover:underline">WhatsApp Oficial</a>
+      </div>
+
+      <div class="text-center md:text-right text-[11px] text-slate-500">
+        &copy; 2026 Ciclo de Ouro. Todos os direitos reservados.<br />
+        <span class="text-[10px] text-slate-600">Negociações no mercado financeiro global envolvem gestão e controle de risco.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Custom Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>
